@@ -33,5 +33,11 @@ cask "threads-instagram-mcp" do
 
   binary "threads-instagram-mcp"
 
+  postflight do
+    if OS.mac?
+      system_command "/usr/bin/xattr", args: ["-dr", "com.apple.quarantine", "#{staged_path}/threads-instagram-mcp"]
+    end
+  end
+
   zap :not_required
 end
